@@ -47,14 +47,16 @@ This project turns an ESP32 into a TCP CHARGEN server listening on port `19`. Wh
    cd ESP32-Chargen-Server
    ```
 
-2. **Configure Wi-Fi credentials in `platformio.ini`:**
-   Update the `build_flags` section in `platformio.ini` with your network details (and adjust `board` if needed):
+2. **Create `platformio.ini` from the example template:**
+   Copy `platformio.ini.example` to `platformio.ini` and update the `build_flags` section with your network details (and adjust `board` if needed):
+   ```sh
+   cp platformio.ini.example platformio.ini
+   ```
    ```ini
    build_flags =
      -D WIFI_SSID=\"YourSSID\"
      -D WIFI_PASSWORD=\"YourPassword\"
    ```
-   > **Tip:** To avoid accidentally committing real credentials to Git, you can load them from environment variables (for example `-D WIFI_SSID=\"${sysenv.WIFI_SSID}\"`) or place overrides in a git-ignored `secrets.ini` referenced via `extra_configs`. Fallback defaults are also defined with `#ifndef` in `src/main.cpp`.
 
 3. **Build and upload:**
    Use the PlatformIO extension in VS Code, or run from the terminal:
